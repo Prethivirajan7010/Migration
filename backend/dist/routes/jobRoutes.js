@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const jobController_1 = require("../controllers/jobController");
+const roleGuard_1 = require("../middleware/roleGuard");
+const asyncHandler_1 = require("../utils/asyncHandler");
+const router = (0, express_1.Router)();
+router.get("/", (0, asyncHandler_1.asyncHandler)(jobController_1.getJobsController));
+router.post("/", (0, roleGuard_1.requireRoles)("admin", "manager"), (0, asyncHandler_1.asyncHandler)(jobController_1.createJobController));
+router.put("/:id", (0, roleGuard_1.requireRoles)("admin", "manager"), (0, asyncHandler_1.asyncHandler)(jobController_1.updateJobController));
+router.delete("/:id", (0, roleGuard_1.requireRoles)("admin"), (0, asyncHandler_1.asyncHandler)(jobController_1.deleteJobController));
+exports.default = router;

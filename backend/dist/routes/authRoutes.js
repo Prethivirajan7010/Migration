@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const authController_1 = require("../controllers/authController");
+const roleGuard_1 = require("../middleware/roleGuard");
+const asyncHandler_1 = require("../utils/asyncHandler");
+const router = (0, express_1.Router)();
+router.post("/login", (0, asyncHandler_1.asyncHandler)(authController_1.login));
+router.get("/audit-logs", (0, roleGuard_1.requireRoles)("admin"), (0, asyncHandler_1.asyncHandler)(authController_1.getAuditLogsController));
+exports.default = router;

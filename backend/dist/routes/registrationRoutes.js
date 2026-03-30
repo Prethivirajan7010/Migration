@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const registrationController_1 = require("../controllers/registrationController");
+const roleGuard_1 = require("../middleware/roleGuard");
+const asyncHandler_1 = require("../utils/asyncHandler");
+const router = (0, express_1.Router)();
+router.get("/people", (0, asyncHandler_1.asyncHandler)(registrationController_1.getPeopleController));
+router.post("/people", (0, roleGuard_1.requireRoles)("admin", "operator"), (0, asyncHandler_1.asyncHandler)(registrationController_1.createPeopleController));
+router.put("/people/:id", (0, roleGuard_1.requireRoles)("admin", "operator"), (0, asyncHandler_1.asyncHandler)(registrationController_1.updatePeopleController));
+router.delete("/people/:id", (0, roleGuard_1.requireRoles)("admin"), (0, asyncHandler_1.asyncHandler)(registrationController_1.deletePeopleController));
+router.get("/managers", (0, asyncHandler_1.asyncHandler)(registrationController_1.getManagersController));
+router.post("/managers", (0, roleGuard_1.requireRoles)("admin", "operator"), (0, asyncHandler_1.asyncHandler)(registrationController_1.createManagerController));
+router.put("/managers/:id", (0, roleGuard_1.requireRoles)("admin", "operator"), (0, asyncHandler_1.asyncHandler)(registrationController_1.updateManagerController));
+router.delete("/managers/:id", (0, roleGuard_1.requireRoles)("admin"), (0, asyncHandler_1.asyncHandler)(registrationController_1.deleteManagerController));
+exports.default = router;
